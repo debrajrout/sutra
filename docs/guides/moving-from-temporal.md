@@ -1,0 +1,106 @@
+# Moving from Temporal
+
+This page is for teams that know the Temporal Go SDK. It maps each call to its Sutra version. It also lists the differences that will bite you.
+
+## The main differences
+
+- **Names are strings.** Temporal lets you pass a function. Sutra uses a name, such as `"Charge"`. The worker registers the name. A typo shows up only when the code runs.
+- **Sutra uses plain JSON.** There are no custom data converters.
+- **There is no query call.** Use `SetState` in the workflow, and `Describe` from outside. See the table below.
+- **Sutra has no workflow update call.** Send a signal, and have the workflow reply with a signal or with `SetState`.
+- **`GetVersion` is only needed for runs that are open during a deploy.** New runs take the new path. See [Versioning and BLOCKED runs](../concepts/versioning-and-blocked.md).
+
+## Client calls
+
+| Temporal Go SDK | Sutra Go SDK | Notes |
+|---|---|---|
+| `client.ExecuteWorkflow(ctx, opts, wf, args)` | `c.StartWorkflow(ctx, sutra.StartOptions{ID, Queue, Tags, ConcurrencyKey, Priority}, "WorkflowName", input)` | Pass the name as a string. `TaskQueue` is `Queue`. |
+| `client.GetWorkflow(ctx, id, runID).Get(ctx, &out)` | `c.GetWorkflow(ctx, id)` then `run.Get(ctx, &out)` | Follows continue-as-new on its own. |
+| `client.SignalWorkflow(ctx, id, runID, name, arg)` | `c.SignalWorkflow(ctx, id, name, arg)` | No run ID. It goes to the open run. |
+| `client.CancelWorkflow(ctx, id, runID)` | `c.CancelWorkflow(ctx, id, reason)` | Canceled workflow closes as `CANCELED`. |
+| `client.TerminateWorkflow(ctx, id, runID, reason)` | `c.TerminateWorkflow(ctx, id, reason)` | Same idea. No run ID. |
+| `client.DescribeWorkflowExecution(ctx, id, runID)` | `c.Describe(ctx, id, runID)` | Shows `state`, `tags`, `blocked`, `task_error`. |
+| `client.ListWorkflow(ctx, req)` | `c.ListWorkflows(ctx, sutra.ListOptions{...})` | Search by `Tags`, not by search attributes. |
+| Query (`client.QueryWorkflow`) | `c.Describe(ctx, id, "").State` | Not live. It returns the last value `SetState` saved. Works with no worker running. |
+
+## Workflow calls
+
+| Temporal Go SDK | Sutra Go SDK | Notes |
+|---|---|---|
+| `workflow.ExecuteActivity(ctx, Fn, args)` | `sutra.ExecuteActivity[T](ctx, "Name", input, opts)` | Returns a future. Call `.Get(ctx)`. |
+| `workflow.ExecuteLocalActivity` | `sutra.Run(ctx, name, fn)` | Use only for quick work. The result is saved. |
+| `workflow.Sleep(ctx, d)` | `sutra.Sleep(ctx, d)` | Returns an error. Check it. It returns `ErrCanceled` if canceled. |
+| `workflow.NewTimer(ctx, d)` | `sutra.NewTimer(ctx, d)` | Future. Cancel it with `WithCancel`. |
+| `workflow.GetSignalChannel(ctx, name)` | `sutra.GetSignalChannel(ctx, name)` | Same shape. |
+| `ch.Receive(ctx, &v)` | `ch.Receive(ctx, &v)` | Same. |
+| `ch.ReceiveAsync(&v)` | `ch.ReceiveAsync(&v)` | Same. |
+| `workflow.NewSelector(ctx)` with `AddFuture` / `AddReceive` / `Select` | `sutra.NewSelector(ctx)` with `AddFuture` / `AddReceive` / `Select` | When two cases are ready, the first one added wins. |
+| `workflow.WithCancel(ctx)` | `sutra.WithCancel(ctx)` | Returns `(ctx, cancel)`, same as Temporal. |
+| `workflow.NewDisconnectedContext(ctx)` | `sutra.NewDisconnectedContext(ctx)` | Use it for cleanup after a cancel. |
+| `temporal.IsCanceledError(err)` | `sutra.IsCanceled(err)` | |
+| `workflow.ExecuteChildWorkflow(ctx, opts, wf, args)` | `sutra.ExecuteChildWorkflow[T](ctx, sutra.ChildOptions{ID, Queue, ParentClosePolicy}, "Name", input)` | Policies: `api.ParentCloseTerminate`, `api.ParentCloseRequestCancel`, `api.ParentCloseAbandon` (import `github.com/zoop/sutra/sdk/api`). |
+| `workflow.SetQueryHandler(ctx, name, fn)` | `sutra.SetState(ctx, v)` | Push the value when it changes. Keep it small. |
+| `workflow.UpsertSearchAttributes(ctx, m)` | `sutra.SetTags(ctx, m)` | No registration needed. |
+| `workflow.GetVersion(ctx, id, minV, maxV)` | `sutra.GetVersion(ctx, id, minV, maxV)` | Same shape. Use `sutra.DefaultVersion` (-1). |
+| `workflow.NewContinueAsNewError(ctx, wf, args)` | `sutra.NewContinueAsNewError(ctx, input)` | Pass only the input. The workflow type stays the same. |
+| `workflow.Go(ctx, fn)` | `sutra.Go(ctx, func(ctx sutra.Context) {...})` | Starts a workflow coroutine. |
+| `workflow.Await(ctx, cond)` | `sutra.Await(ctx, cond)` | Same idea. |
+| `workflow.Now(ctx)` | `sutra.Now(ctx)` | Saved, so replays see the same time. |
+| `workflow.SideEffect` | `sutra.Run(ctx, name, fn)` | Closest match. The value is saved. |
+| `workflow.GetInfo(ctx)` | `sutra.GetWorkflowInfo(ctx)` | |
+
+## Activity options and helpers
+
+| Temporal | Sutra | Notes |
+|---|---|---|
+| `StartToCloseTimeout` | `StartToClose` | Same meaning, per attempt. |
+| `HeartbeatTimeout` | `HeartbeatTimeout` | Same. Heartbeats extend the lease. |
+| `ScheduleToCloseTimeout` | `ScheduleToClose` | Checked before each retry. |
+| `TaskQueue` | `Queue` | Default: the workflow's queue. |
+| `RetryPolicy{InitialInterval, BackoffCoefficient, MaximumInterval, MaximumAttempts, NonRetryableErrorTypes}` | `sutra.RetryPolicy{InitialInterval, BackoffCoefficient, MaxInterval, MaxAttempts, NonRetryableTypes}` | Same defaults: 1s start, x2, unlimited attempts. |
+| `activity.RecordHeartbeat(ctx, d)` | `sutra.RecordHeartbeat(ctx, d)` | Does not block. |
+| `activity.GetHeartbeatDetails(ctx, &out)` | `sutra.HeartbeatDetails(ctx, &out)` | |
+| `activity.GetInfo(ctx)` | `sutra.GetActivityInfo(ctx)` | Has `IdempotencyKey`. Same for every attempt. |
+
+## Batch-service notes
+
+These come from [Architecture section 14](../ARCHITECTURE.md). They are the plan for moving the batch service. They are not tested yet.
+
+| Today (Temporal) | Sutra |
+|---|---|
+| `client.ExecuteWorkflow` | `client.StartWorkflow` |
+| `workflow.ExecuteActivity` + options | `sutra.ExecuteActivity` + same retry and timeouts |
+| `ExecuteLocalActivity` (5 local activities) | `sutra.Run` |
+| `GetSignalChannel` + `Selector` | `SignalChannel` + `Select` |
+| `WithCancel` + `cancelProcess()` | `WithCancel`. Cancel reaches the activity through its heartbeat. |
+| `workflow.Sleep` | `sutra.Sleep` |
+| Webhook child + default TERMINATE policy | `ExecuteChild` + `TERMINATE` |
+| "WebhookSleep" error used as a polling timer | A plain loop with `sutra.Sleep` (clearer) |
+| `SetQueryHandler("get_batch_state")` | `SetState` + `GetWorkflow` |
+| `CheckMaxConcurrentBatches` + `StartNextQueuedAsyncBatch` | `ConcurrencyKey` (built in) |
+| Search attributes + registration per namespace | `SetTags` (no registration) |
+| 8 `GetVersion` markers | Not needed. New code starts fresh on Sutra. |
+| Heartbeat every 120s to save cost | Heartbeat every 30s (cheap) |
+| Cleanup cron (robfig/cron + advisory lock) | Sutra schedule (Phase 3) |
+
+### Cutover plan
+
+- New work goes to Sutra behind a flag.
+- Runs that are already on Temporal finish there (drain). This follows the existing migration runbook.
+- Order: **PipelineWorkflow first** (most runs, simplest), then **WebhookWorkflow**, then **BatchWorkflow**.
+
+### Check before you move
+
+Found while reading the batch service. Confirm each one before you port the code:
+- Async batches start with `group_id` as the workflow ID. But stop, start and update_tpm signal `batch.PID` (`stop_batch.go:39`, `start_batch.go:45`, `update_tpm.go:61`). The IDs may not match.
+- The webhook child ID uses `webhook_<groupID>`. But the start and pause webhook signals use `<prefix>_<batchPID>`. The IDs may not match.
+
+## See also
+
+- [Writing workflows](writing-workflows.md)
+- [Select and cancel scopes](../concepts/select-and-cancel.md)
+- [Child workflows](../concepts/child-workflows.md)
+- [Cancel, terminate and continue-as-new](../concepts/cancel-terminate-continue-as-new.md)
+- [Versioning and BLOCKED runs](../concepts/versioning-and-blocked.md)
+- [Tags, search and state](../concepts/tags-search-state.md)
+- [Concurrency and queue limits](../concepts/concurrency-and-queue-limits.md)
