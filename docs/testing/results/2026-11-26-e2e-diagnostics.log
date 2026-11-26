@@ -1,0 +1,275 @@
+=== RUN   TestScheduleToClose
+=== RUN   TestScheduleToClose/queued
+    activity_deadline_test.go:46: budget=1.2s recorded terminal after 1.395s; starts=0
+=== RUN   TestScheduleToClose/heartbeating
+    activity_deadline_test.go:46: budget=1.2s recorded terminal after 1.374s; starts=1
+=== RUN   TestScheduleToClose/worker-loss-and-retry
+    activity_deadline_test.go:66: budget=3.5s across 2 attempts; terminal after 3.820s
+=== RUN   TestScheduleToClose/success-before-deadline
+=== RUN   TestScheduleToClose/late-claim-before-reaper
+=== RUN   TestScheduleToClose/fenced-before-reaper
+--- PASS: TestScheduleToClose (12.70s)
+    --- PASS: TestScheduleToClose/queued (1.55s)
+    --- PASS: TestScheduleToClose/heartbeating (1.54s)
+    --- PASS: TestScheduleToClose/worker-loss-and-retry (3.94s)
+    --- PASS: TestScheduleToClose/success-before-deadline (1.27s)
+    --- PASS: TestScheduleToClose/late-claim-before-reaper (1.76s)
+    --- PASS: TestScheduleToClose/fenced-before-reaper (2.05s)
+=== RUN   TestScheduleToCloseMigration
+--- PASS: TestScheduleToCloseMigration (0.07s)
+=== RUN   TestConsoleHistoryAndRunScopedActions
+--- PASS: TestConsoleHistoryAndRunScopedActions (0.02s)
+=== RUN   TestH1_HistoryHappyPathAndPaging
+--- PASS: TestH1_HistoryHappyPathAndPaging (0.31s)
+=== RUN   TestH2_RetryForeverPendingActivity
+--- PASS: TestH2_RetryForeverPendingActivity (5.60s)
+=== RUN   TestH3_PendingWithoutWorkerAndPausedQueue
+--- PASS: TestH3_PendingWithoutWorkerAndPausedQueue (1.43s)
+=== RUN   TestH4_HeartbeatWorkerCrash
+--- PASS: TestH4_HeartbeatWorkerCrash (6.26s)
+=== RUN   TestH5_WorkflowTaskFailures
+[h5-worker] time=2026-11-26T16:56:06.465+05:30 level=WARN msg="workflow task failed" queue=TestH5_WorkflowTaskFailures-1795692366441821000 workflow_id=TestH5_WorkflowTaskFailures-1795692366458292000 type=Panic error="boom on task attempt 1\ngoroutine 30 [running]:\nruntime/debug.Stack()\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64\ngithub.com/zoop/sutra/sdk.(*dispatcher).spawn.func1.1()\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:31 +0x3c\npanic({0x100fd39d0?, 0x2cb59e310250?})\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120\nmain.PanicTwiceWF({0x2cb59e336500?, 0x2cb59e338180?, 0x2cb59e34a320?}, {})\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/test/e2e/worker/main.go:226 +0xd8\ngithub.com/zoop/sutra/sdk.RegisterWorkflow[...].func1({0x2cb59e490648?, 0x2cb59e2bbf78?, 0x100a9cc18?})\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/worker.go:113 +0xf8\ngithub.com/zoop/sutra/sdk.replay.func1(0x2cb59e58c280?)\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/worker.go:310 +0x50\ngithub.com/zoop/sutra/sdk.(*dispatcher).spawn.func1()\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:39 +0x74\ncreated by github.com/zoop/sutra/sdk.(*dispatcher).spawn in goroutine 85\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:28 +0xdc\n"
+[h5-worker] time=2026-11-26T16:56:07.479+05:30 level=WARN msg="workflow task failed" queue=TestH5_WorkflowTaskFailures-1795692366441821000 workflow_id=TestH5_WorkflowTaskFailures-1795692366458292000 type=Panic error="boom on task attempt 2\ngoroutine 102 [running]:\nruntime/debug.Stack()\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64\ngithub.com/zoop/sutra/sdk.(*dispatcher).spawn.func1.1()\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:31 +0x3c\npanic({0x100fd39d0?, 0x2cb59e3103c0?})\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120\nmain.PanicTwiceWF({0x2cb59e336a00?, 0x2cb59e338480?, 0x2cb59e34a5f0?}, {})\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/test/e2e/worker/main.go:226 +0xd8\ngithub.com/zoop/sutra/sdk.RegisterWorkflow[...].func1({0x2cb59e24a1a8?, 0x2cb59e384f78?, 0x100a9cc18?})\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/worker.go:113 +0xf8\ngithub.com/zoop/sutra/sdk.replay.func1(0x2cb59e530050?)\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/worker.go:310 +0x50\ngithub.com/zoop/sutra/sdk.(*dispatcher).spawn.func1()\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:39 +0x74\ncreated by github.com/zoop/sutra/sdk.(*dispatcher).spawn in goroutine 5\n\t/Users/debarajrout/Desktop/devs/zoop/sutra/sdk/coroutine.go:28 +0xdc\n"
+--- PASS: TestH5_WorkflowTaskFailures (3.32s)
+=== RUN   TestH6_CancelTimersSignalsDuplicates
+=== RUN   TestH6_CancelTimersSignalsDuplicates/cancel
+=== RUN   TestH6_CancelTimersSignalsDuplicates/timer
+=== RUN   TestH6_CancelTimersSignalsDuplicates/signals-and-duplicates
+--- PASS: TestH6_CancelTimersSignalsDuplicates (1.18s)
+    --- PASS: TestH6_CancelTimersSignalsDuplicates/cancel (0.36s)
+    --- PASS: TestH6_CancelTimersSignalsDuplicates/timer (0.52s)
+    --- PASS: TestH6_CancelTimersSignalsDuplicates/signals-and-duplicates (0.28s)
+=== RUN   TestH7_ChildrenAndContinueAsNew
+=== RUN   TestH7_ChildrenAndContinueAsNew/child-completes
+=== RUN   TestH7_ChildrenAndContinueAsNew/parent-terminated
+=== RUN   TestH7_ChildrenAndContinueAsNew/continue-as-new
+--- PASS: TestH7_ChildrenAndContinueAsNew (1.30s)
+    --- PASS: TestH7_ChildrenAndContinueAsNew/child-completes (0.27s)
+    --- PASS: TestH7_ChildrenAndContinueAsNew/parent-terminated (0.23s)
+    --- PASS: TestH7_ChildrenAndContinueAsNew/continue-as-new (0.78s)
+=== RUN   TestH8_QueuedRunBlocker
+--- PASS: TestH8_QueuedRunBlocker (0.55s)
+=== RUN   TestU1_UsageCountsExact
+    diagnostics_test.go:664: usage totals after a graceful restart: map[activity_attempts:20 events:180 timers:20 workflow_tasks:60 workflows_started:20]
+--- PASS: TestU1_UsageCountsExact (2.40s)
+=== RUN   TestHappyPath
+--- PASS: TestHappyPath (0.28s)
+=== RUN   TestF1_KillWorkerMidActivity
+--- PASS: TestF1_KillWorkerMidActivity (6.17s)
+=== RUN   TestF2_KillWorkerMidWorkflowTask
+--- PASS: TestF2_KillWorkerMidWorkflowTask (6.08s)
+=== RUN   TestF3_ZombieWorkerLateResult
+--- PASS: TestF3_ZombieWorkerLateResult (8.72s)
+=== RUN   TestF4_KillServerReplica
+--- PASS: TestF4_KillServerReplica (4.62s)
+=== RUN   TestF5_AllServersDown
+[w1] time=2026-11-26T16:56:42.375+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:42.375+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:42.375+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:42.375+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.439+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (504): <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.446+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (504): <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.458+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (504): <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.464+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (504): <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.544+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.591+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.609+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.642+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.843+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.847+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.876+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:43.959+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:44.391+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:44.455+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:44.652+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:44.702+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:45.365+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:45.568+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:45.573+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:45.829+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:47.195+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:47.558+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:48.659+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:48.824+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:49.912+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:50.913+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:52.056+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:52.751+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:54.127+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:54.758+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:55.841+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:56.819+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:57.503+05:30 level=WARN msg="poll activity task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:56:58.162+05:30 level=WARN msg="poll workflow task failed" queue=TestF5_AllServersDown-1795692401060978000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+--- PASS: TestF5_AllServersDown (25.07s)
+=== RUN   TestF6_PostgresRestart
+[w1] time=2026-11-26T16:57:07.318+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: UNAVAILABLE (503): temporary server error; retry"
+[w1] time=2026-11-26T16:57:07.319+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: UNAVAILABLE (503): temporary server error; retry"
+[w1] time=2026-11-26T16:57:07.319+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.384+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.398+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.401+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.505+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.535+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.575+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.713+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.745+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:07.848+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:08.220+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:08.345+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:08.595+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:09.245+05:30 level=WARN msg="poll workflow task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:09.804+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:09.870+05:30 level=WARN msg="poll activity task failed" queue=TestF6_PostgresRestart-1795692426128524000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+--- PASS: TestF6_PostgresRestart (7.51s)
+=== RUN   TestF7_Duplicates
+--- PASS: TestF7_Duplicates (0.29s)
+=== RUN   TestF8_Timeouts
+=== RUN   TestF8_Timeouts/start-to-close
+=== RUN   TestF8_Timeouts/heartbeat
+--- PASS: TestF8_Timeouts (4.09s)
+    --- PASS: TestF8_Timeouts/start-to-close (2.04s)
+    --- PASS: TestF8_Timeouts/heartbeat (2.03s)
+=== RUN   TestF9_NonRetryable
+--- PASS: TestF9_NonRetryable (0.80s)
+=== RUN   TestF10_TimerDueWhileServersDown
+[w1] time=2026-11-26T16:57:20.592+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.592+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.593+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.593+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.665+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.666+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.681+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.685+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.795+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.834+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.859+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:20.880+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.004+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.043+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.179+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.216+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.413+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.705+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.805+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:21.877+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:22.776+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:22.900+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:23.058+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:23.404+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:25.083+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:25.084+05:30 level=WARN msg="poll activity task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:25.644+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:57:26.063+05:30 level=WARN msg="poll workflow task failed" queue=TestF10_TimerDueWhileServersDown-1795692438818814000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+--- PASS: TestF10_TimerDueWhileServersDown (13.58s)
+=== RUN   TestF11_GracefulHandover
+--- PASS: TestF11_GracefulHandover (6.84s)
+=== RUN   TestF12_NonDeterminism
+[wb] time=2026-11-26T16:57:39.889+05:30 level=WARN msg="workflow task failed" queue=TestF12_NonDeterminism-1795692459231291000 workflow_id=TestF12_NonDeterminism-1795692459248180000 type=NonDeterminism error="non-deterministic workflow: step 1: journal has activity \"Step\" but code now calls timer \"timer\""
+--- PASS: TestF12_NonDeterminism (1.90s)
+=== RUN   TestSignalsInOrder
+--- PASS: TestSignalsInOrder (0.38s)
+=== RUN   TestTerminate
+--- PASS: TestTerminate (0.75s)
+=== RUN   TestExpiredLeaseBeforeReaper
+=== RUN   TestExpiredLeaseBeforeReaper/workflow
+=== RUN   TestExpiredLeaseBeforeReaper/activity
+--- PASS: TestExpiredLeaseBeforeReaper (0.04s)
+    --- PASS: TestExpiredLeaseBeforeReaper/workflow (0.03s)
+    --- PASS: TestExpiredLeaseBeforeReaper/activity (0.01s)
+=== RUN   TestNamespaceDeletion
+--- PASS: TestNamespaceDeletion (2.30s)
+=== RUN   TestP1_ParallelBranchesReplay
+--- PASS: TestP1_ParallelBranchesReplay (1.38s)
+=== RUN   TestP2_PauseResumeCancelsActivity
+--- PASS: TestP2_PauseResumeCancelsActivity (5.74s)
+=== RUN   TestP3_CancelTimer
+--- PASS: TestP3_CancelTimer (0.79s)
+=== RUN   TestP4_ChildWorkflows
+=== RUN   TestP4_ChildWorkflows/result
+=== RUN   TestP4_ChildWorkflows/failure
+=== RUN   TestP4_ChildWorkflows/terminate-parent-terminates-child
+=== RUN   TestP4_ChildWorkflows/abandon
+=== RUN   TestP4_ChildWorkflows/id-in-use
+--- PASS: TestP4_ChildWorkflows (2.16s)
+    --- PASS: TestP4_ChildWorkflows/result (0.26s)
+    --- PASS: TestP4_ChildWorkflows/failure (0.26s)
+    --- PASS: TestP4_ChildWorkflows/terminate-parent-terminates-child (0.12s)
+    --- PASS: TestP4_ChildWorkflows/abandon (1.23s)
+    --- PASS: TestP4_ChildWorkflows/id-in-use (0.27s)
+=== RUN   TestP5_CancelWorkflow
+--- PASS: TestP5_CancelWorkflow (0.39s)
+=== RUN   TestP6_ContinueAsNew
+--- PASS: TestP6_ContinueAsNew (1.08s)
+=== RUN   TestP7_Versioning
+--- PASS: TestP7_Versioning (1.03s)
+=== RUN   TestP8_BlockedAndRetry
+[wb] time=2026-11-26T16:57:57.610+05:30 level=WARN msg="workflow task failed" queue=TestP8_BlockedAndRetry-1795692477166340000 workflow_id=TestP8_BlockedAndRetry-1795692477180107000 type=NonDeterminism error="non-deterministic workflow: step 1: journal has activity \"Step\" but code now calls timer \"timer\""
+[wb] time=2026-11-26T16:57:58.617+05:30 level=WARN msg="workflow task failed" queue=TestP8_BlockedAndRetry-1795692477166340000 workflow_id=TestP8_BlockedAndRetry-1795692477180107000 type=NonDeterminism error="non-deterministic workflow: step 1: journal has activity \"Step\" but code now calls timer \"timer\""
+[wb] time=2026-11-26T16:58:00.624+05:30 level=WARN msg="workflow task failed" queue=TestP8_BlockedAndRetry-1795692477166340000 workflow_id=TestP8_BlockedAndRetry-1795692477180107000 type=NonDeterminism error="non-deterministic workflow: step 1: journal has activity \"Step\" but code now calls timer \"timer\""
+--- PASS: TestP8_BlockedAndRetry (4.94s)
+=== RUN   TestP9_TagsAndState
+--- PASS: TestP9_TagsAndState (0.40s)
+=== RUN   TestP10_ConcurrencyGroups
+--- PASS: TestP10_ConcurrencyGroups (3.08s)
+=== RUN   TestP11_QueueLimits
+--- PASS: TestP11_QueueLimits (13.43s)
+=== RUN   TestP12_SlowWorkflowCodeKeepsLease
+--- PASS: TestP12_SlowWorkflowCodeKeepsLease (8.10s)
+=== RUN   TestP13_BigPayloadsInGCS
+--- PASS: TestP13_BigPayloadsInGCS (0.86s)
+=== RUN   TestA1_AuthAndRoles
+--- PASS: TestA1_AuthAndRoles (1.53s)
+=== RUN   TestS1_ScheduleSkipOverlap
+--- PASS: TestS1_ScheduleSkipOverlap (7.03s)
+=== RUN   TestS2_ScheduleBufferOne
+--- PASS: TestS2_ScheduleBufferOne (6.53s)
+=== RUN   TestS3_SchedulePauseTriggerResume
+--- PASS: TestS3_SchedulePauseTriggerResume (8.36s)
+=== RUN   TestS4_ScheduleExactlyOncePerFire
+--- PASS: TestS4_ScheduleExactlyOncePerFire (6.03s)
+=== RUN   TestS5_ScheduleCatchupAfterDowntime
+[w1] time=2026-11-26T16:58:59.235+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.235+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.235+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.235+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.301+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.310+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.328+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.331+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.421+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.439+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.463+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.490+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.702+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.720+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.750+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:58:59.843+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:00.307+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:00.355+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:00.471+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:00.537+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:01.381+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:01.484+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:01.647+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:01.920+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:03.154+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:03.249+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:04.116+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:04.794+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:06.327+05:30 level=WARN msg="poll workflow task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:06.805+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+[w1] time=2026-11-26T16:59:07.340+05:30 level=WARN msg="poll activity task failed" queue=TestS5_ScheduleCatchupAfterDowntime-1795692537461807000 error="sutra: HTTP_ERROR (502): <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+--- PASS: TestS5_ScheduleCatchupAfterDowntime (15.60s)
+=== RUN   TestR1_RetentionArchive
+2026/11/26 16:59:13 WARN publish archive failed run_id=1a997362-0a6d-420d-8ab3-2bdcb8d91434 error="storage: object doesn't exist: googleapi: got HTTP response code 404 with body: Not Found\n"
+--- PASS: TestR1_RetentionArchive (0.56s)
+=== RUN   TestM1_MetricsAndUI
+--- PASS: TestM1_MetricsAndUI (0.29s)
+=== RUN   TestS6_ScheduleTimezone
+--- PASS: TestS6_ScheduleTimezone (0.01s)
+=== RUN   TestM2_ConsoleUnderSutraCon
+--- PASS: TestM2_ConsoleUnderSutraCon (6.04s)
+PASS
+ok  	github.com/zoop/sutra/test/e2e	220.957s
+?   	github.com/zoop/sutra/test/e2e/worker	[no test files]
