@@ -8,10 +8,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/safego"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/safego"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // FireDueTimers completes timers that are due and wakes their workflows.

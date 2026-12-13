@@ -26,10 +26,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/supervisor"
 )
 
 // Modes (SUTRA_PAYLOAD_GC).

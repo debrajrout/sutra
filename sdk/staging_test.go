@@ -16,7 +16,7 @@ import (
 
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // stageServer is a fake server for the staging endpoint and workflow-task heartbeats.

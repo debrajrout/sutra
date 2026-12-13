@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/safego"
-	"github.com/zoop/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/safego"
+	"github.com/debrajrout/sutra/internal/store"
 )
 
 // ---- verify: which stored references point at objects that are missing ----

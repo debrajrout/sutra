@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // RunSummary builds the run page header: facts about the run and, for an open run,

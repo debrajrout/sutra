@@ -16,9 +16,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/payloadgc"
-	"github.com/zoop/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/payloadgc"
+	"github.com/debrajrout/sutra/internal/store"
 )
 
 // PR1: a real point-in-time restore while payload cleanup runs in "on" mode.

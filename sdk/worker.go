@@ -19,7 +19,7 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 	"runtime/debug"
 	"sync/atomic"
 )

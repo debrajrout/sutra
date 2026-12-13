@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // fakeStore is an in-memory Store with a token bucket on a fake clock.

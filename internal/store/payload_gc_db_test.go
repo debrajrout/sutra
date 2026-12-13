@@ -13,7 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func ref(object string) []byte { return append([]byte("\x00sutra-ref:"), object...) }

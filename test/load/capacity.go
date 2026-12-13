@@ -23,7 +23,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 var (

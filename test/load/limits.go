@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // Per-namespace limits under load (docs/concepts/namespace-limits.md):

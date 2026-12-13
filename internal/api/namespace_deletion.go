@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/zoop/sutra/internal/auth"
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/auth"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/store"
 )
 
 func (h *Handler) deleteNamespace(w http.ResponseWriter, r *http.Request) {

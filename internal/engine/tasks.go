@@ -11,11 +11,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/tracing"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/tracing"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // ---- workflow tasks ----

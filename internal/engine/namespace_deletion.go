@@ -3,7 +3,7 @@ package engine
 import (
 	"context"
 	"errors"
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/supervisor"
 	"time"
 )
 

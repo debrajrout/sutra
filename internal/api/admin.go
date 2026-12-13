@@ -9,10 +9,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/auth"
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/auth"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // ---- identity and namespaces ----

@@ -9,7 +9,7 @@ import (
 
 	"cloud.google.com/go/storage"
 	"github.com/google/uuid"
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/supervisor"
 	"google.golang.org/api/iterator"
 )
 

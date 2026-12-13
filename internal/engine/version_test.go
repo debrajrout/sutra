@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestRecordedVersionIsImmutable(t *testing.T) {

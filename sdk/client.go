@@ -1,7 +1,7 @@
 // Package sutra is the Go SDK for Sutra: start and signal workflows (Client),
 // and run workflow and activity code (Worker).
 //
-//	import sutra "github.com/zoop/sutra/sdk"
+//	import sutra "github.com/debrajrout/sutra/sdk"
 //
 // Guide: docs/guides/getting-started.md and docs/guides/writing-workflows.md.
 package sutra
@@ -19,7 +19,7 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // ClientOptions configure a Client.

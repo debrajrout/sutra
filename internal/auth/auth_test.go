@@ -3,7 +3,7 @@ package auth
 import (
 	"testing"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestAllows(t *testing.T) {

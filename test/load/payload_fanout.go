@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 // L18: one workflow task schedules 1,000 and then 5,000 activities whose inputs are

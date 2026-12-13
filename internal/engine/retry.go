@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // Retry defaults, used when a policy leaves a field empty.

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func stagedCmd(ref string, size int) []api.Command {

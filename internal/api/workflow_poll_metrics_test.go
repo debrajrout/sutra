@@ -13,9 +13,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	dto "github.com/prometheus/client_model/go"
 
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/metrics"
-	sutraapi "github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/metrics"
+	sutraapi "github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestWorkflowPollMetrics(t *testing.T) {

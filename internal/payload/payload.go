@@ -17,12 +17,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zoop/sutra/internal/safego"
+	"github.com/debrajrout/sutra/internal/safego"
 
 	"cloud.google.com/go/storage"
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/metrics"
 )
 
 var refPrefix = []byte("\x00sutra-ref:")

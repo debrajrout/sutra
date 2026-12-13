@@ -25,10 +25,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/payloadgc"
-	"github.com/zoop/sutra/internal/store"
-	sutra "github.com/zoop/sutra/sdk"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/payloadgc"
+	"github.com/debrajrout/sutra/internal/store"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 const gcBucket = "sutra-e2e-gc" // its own bucket: the cleanup tests never touch other tests' objects

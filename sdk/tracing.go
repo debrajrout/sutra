@@ -18,7 +18,7 @@ import (
 // back on workflow and activity tasks (the run's and the step's trace context), so a
 // trace goes client → server → workflow task → activity across processes.
 
-const tracerName = "github.com/zoop/sutra/sdk"
+const tracerName = "github.com/debrajrout/sutra/sdk"
 
 func tracer() trace.Tracer { return otel.Tracer(tracerName) }
 

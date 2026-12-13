@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/zoop/sutra/internal/engine"
-	sutraapi "github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/engine"
+	sutraapi "github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestWorkflowStartResult(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestBackfillTimes(t *testing.T) {

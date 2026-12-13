@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 const attemptEventCap = 5 // matches the e2e compose file

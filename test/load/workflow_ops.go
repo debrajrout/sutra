@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // L11: Signal-With-Start storm. Many callers hit the same workflow IDs at once

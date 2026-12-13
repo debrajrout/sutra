@@ -12,7 +12,7 @@ sutra/
 ├── README.md                 What Sutra is, and a 5-minute quick start
 ├── CLAUDE.md                 Rules for working in this repo (docs, tests, layout)
 ├── Makefile                  Every common command: make dev, make test, make e2e, make load
-├── go.mod                    One Go module: github.com/zoop/sutra
+├── go.mod                    One Go module: github.com/debrajrout/sutra
 ├── .env.example              Every setting, with its default value
 │
 ├── cmd/
@@ -39,7 +39,7 @@ sutra/
 │
 ├── migrations/               SQL schema changes, numbered: 0001_init.sql, 0002_...
 │
-├── sdk/                      Public Go SDK: import "github.com/zoop/sutra/sdk"
+├── sdk/                      Public Go SDK: import "github.com/debrajrout/sutra/sdk"
 │   ├── cmd/
 │   │   └── sutra-history/    Downloads replay histories to a folder (see the replay testing guide)
 │   └── sutratest/            Test kit for apps: in-memory engine with time skipping
@@ -48,7 +48,7 @@ sutra/
 │
 ├── examples/                 Small runnable workflows that show each feature
 │
-├── deploy/                   LOCAL ONLY (dev, e2e, load). Real deploys live in stack-infra.
+├── deploy/                   Docker, Helm and integration environments.
 │   ├── docker/               Dockerfile for local and test runs
 │   └── compose/              docker-compose files: local dev, e2e, load
 │
@@ -82,24 +82,6 @@ sutra/
 | A failure test | `test/e2e/` |
 | A doc | `docs/concepts`, `docs/guides` or `docs/reference`, and add it to `docs/README.md` |
 
-## Where real deployments live
+## Self-hosting
 
-Everything for dev, UAT and production deploys lives in the **`stack-infra`** repo (`~/Desktop/devs/zoop/stack-infra`), in the same shape as every other Zoop service:
-
-```
-stack-infra/
-└── sutra/
-    ├── Dockerfile                    Production image
-    ├── pipelines/
-    │   ├── development/Jenkinsfile
-    │   ├── uat/Jenkinsfile
-    │   └── production/Jenkinsfile
-    └── helm-chart/
-        ├── Chart.yaml
-        ├── values.yaml, values-development.yaml, values-uat.yaml, values-production.yaml
-        ├── conf/                     development.env, uat.env, production.env (non-secret settings)
-        └── templates/                deployment, service, hpa, job (migrations), serviceaccount,
-                                      virtualservice / authpolicy (Istio), _helpers.tpl
-```
-
-Follow `stack-infra/DEPLOYMENTS.md` and copy the shape of `stack-infra/cdc-etl-connect`. Secrets come from Secret Manager through the Jenkins pipeline, never from files in either repo.
+See [deployment](../guides/self-hosting.md).

@@ -1,7 +1,7 @@
 // Command sutra-history downloads replay histories from a Sutra server into a folder,
 // so a service's CI can replay them against new workflow code (sutra.Replayer).
 //
-//	go run github.com/zoop/sutra/sdk/cmd/sutra-history \
+//	go run github.com/debrajrout/sutra/sdk/cmd/sutra-history \
 //	    -url https://sutra.internal -ns orders -out testdata/histories -per-type 20 -since 168h
 //
 // The API key comes from -key or SUTRA_API_KEY (a read-only "worker" or "client" key is enough).
@@ -10,7 +10,7 @@
 // Compare two saved histories of the same workflow (e.g. one recorded with the old code
 // and one with the new), step by step, with JSON-aware input diffs:
 //
-//	go run github.com/zoop/sutra/sdk/cmd/sutra-history -diff old.json new.json [-ignore-inputs]
+//	go run github.com/debrajrout/sutra/sdk/cmd/sutra-history -diff old.json new.json [-ignore-inputs]
 //
 // Exit code 1 when they differ.
 //
@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 func main() {

@@ -29,11 +29,11 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.26.0"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/zoop/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/metrics"
 )
 
 // Name is the instrumentation scope of the server's spans.
-const Name = "github.com/zoop/sutra/server"
+const Name = "github.com/debrajrout/sutra/server"
 
 // on is set by Setup; while false the HTTP layer skips spans entirely (no context
 // copy, no header parse), so tracing off costs one boolean check per request.

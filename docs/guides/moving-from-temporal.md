@@ -38,7 +38,7 @@ This page is for teams that know the Temporal Go SDK. It maps each call to its S
 | `workflow.WithCancel(ctx)` | `sutra.WithCancel(ctx)` | Returns `(ctx, cancel)`, same as Temporal. |
 | `workflow.NewDisconnectedContext(ctx)` | `sutra.NewDisconnectedContext(ctx)` | Use it for cleanup after a cancel. |
 | `temporal.IsCanceledError(err)` | `sutra.IsCanceled(err)` | |
-| `workflow.ExecuteChildWorkflow(ctx, opts, wf, args)` | `sutra.ExecuteChildWorkflow[T](ctx, sutra.ChildOptions{ID, Queue, ParentClosePolicy}, "Name", input)` | Policies: `api.ParentCloseTerminate`, `api.ParentCloseRequestCancel`, `api.ParentCloseAbandon` (import `github.com/zoop/sutra/sdk/api`). |
+| `workflow.ExecuteChildWorkflow(ctx, opts, wf, args)` | `sutra.ExecuteChildWorkflow[T](ctx, sutra.ChildOptions{ID, Queue, ParentClosePolicy}, "Name", input)` | Policies: `api.ParentCloseTerminate`, `api.ParentCloseRequestCancel`, `api.ParentCloseAbandon` (import `github.com/debrajrout/sutra/sdk/api`). |
 | `workflow.SetQueryHandler(ctx, name, fn)` | `sutra.SetState(ctx, v)` | Push the value when it changes. Keep it small. |
 | `workflow.UpsertSearchAttributes(ctx, m)` | `sutra.SetTags(ctx, m)` | No registration needed. |
 | `workflow.GetVersion(ctx, id, minV, maxV)` | `sutra.GetVersion(ctx, id, minV, maxV)` | Same shape. Use `sutra.DefaultVersion` (-1). |

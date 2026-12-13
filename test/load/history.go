@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // attemptCapFlag must match SUTRA_HISTORY_MAX_ATTEMPT_EVENTS of the stack under test

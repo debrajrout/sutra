@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestNamespaceDeletion(t *testing.T) {

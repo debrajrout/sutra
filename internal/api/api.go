@@ -22,13 +22,13 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/zoop/sutra/internal/auth"
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/matcher"
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/tracing"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/auth"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/matcher"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/tracing"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 type Handler struct {

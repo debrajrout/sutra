@@ -12,8 +12,8 @@ Start the child and wait for its result:
 
 ```go
 import (
-    sutra "github.com/zoop/sutra/sdk"
-    "github.com/zoop/sutra/sdk/api"
+    sutra "github.com/debrajrout/sutra/sdk"
+    "github.com/debrajrout/sutra/sdk/api"
 )
 
 func ParentWorkflow(ctx sutra.Context, in ParentIn) (string, error) {

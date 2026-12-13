@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zoop/sutra/migrations"
+	"github.com/debrajrout/sutra/migrations"
 )
 
 func TestSplitStatements(t *testing.T) {
