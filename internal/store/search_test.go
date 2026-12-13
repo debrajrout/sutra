@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestCursorRoundTrip(t *testing.T) {

@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/internal/payload"
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/payload"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestCompactSignalPoll(t *testing.T) {

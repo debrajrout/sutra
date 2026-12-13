@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // A fan-out of 300 activities over two queues plus a timer, all from one workflow task:

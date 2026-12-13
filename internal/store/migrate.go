@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/zoop/sutra/migrations"
+	"github.com/debrajrout/sutra/migrations"
 )
 
 // migrateLockID is the Postgres advisory lock that makes sure only one

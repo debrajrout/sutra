@@ -15,25 +15,25 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	sapi "github.com/zoop/sutra/internal/api"
-	"github.com/zoop/sutra/internal/archiver"
-	"github.com/zoop/sutra/internal/auth"
-	"github.com/zoop/sutra/internal/config"
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/limits"
-	"github.com/zoop/sutra/internal/matcher"
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/payloadgc"
-	"github.com/zoop/sutra/internal/reaper"
-	"github.com/zoop/sutra/internal/safego"
-	"github.com/zoop/sutra/internal/scheduler"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/supervisor"
-	"github.com/zoop/sutra/internal/timers"
-	"github.com/zoop/sutra/internal/tracing"
-	"github.com/zoop/sutra/internal/ui"
-	"github.com/zoop/sutra/internal/usage"
+	sapi "github.com/debrajrout/sutra/internal/api"
+	"github.com/debrajrout/sutra/internal/archiver"
+	"github.com/debrajrout/sutra/internal/auth"
+	"github.com/debrajrout/sutra/internal/config"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/limits"
+	"github.com/debrajrout/sutra/internal/matcher"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/payloadgc"
+	"github.com/debrajrout/sutra/internal/reaper"
+	"github.com/debrajrout/sutra/internal/safego"
+	"github.com/debrajrout/sutra/internal/scheduler"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/timers"
+	"github.com/debrajrout/sutra/internal/tracing"
+	"github.com/debrajrout/sutra/internal/ui"
+	"github.com/debrajrout/sutra/internal/usage"
 )
 
 // Version is the server version for traces (set by cmd/sutra).
@@ -151,7 +151,7 @@ func Run(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	scrape := promhttp.HandlerFor(prometheus.Gatherers{prometheus.DefaultGatherer, poolMetrics}, promhttp.HandlerOpts{})
 	mux.Handle("GET /metrics", promhttp.InstrumentMetricHandler(poolMetrics, scrape))
 	// Console at /sutra-con/. The API is also reachable at /sutra-con/api/..., so a
-	// gateway only has to route one prefix (e.g. dev-admin.zoop.one/sutra-con/) to Sutra.
+	// gateway only has to route one prefix (e.g. workflow.example.org/sutra-con/) to Sutra.
 	// Same handlers, same API-key checks: only the path prefix differs.
 	mux.Handle(ui.BasePath+"/api/", http.StripPrefix(ui.BasePath, mux))
 	mux.Handle(ui.BasePath+"/", ui.Handler())

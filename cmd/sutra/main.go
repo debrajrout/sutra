@@ -19,11 +19,11 @@ import (
 	"time"
 	_ "time/tzdata" // timezone data for schedules, so the binary works on images without tzdata
 
-	"github.com/zoop/sutra/internal/config"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/payloadgc"
-	"github.com/zoop/sutra/internal/server"
-	"github.com/zoop/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/config"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/payloadgc"
+	"github.com/debrajrout/sutra/internal/server"
+	"github.com/debrajrout/sutra/internal/store"
 )
 
 var version = "dev"
@@ -32,6 +32,10 @@ func main() {
 	if len(os.Args) < 2 {
 		usage()
 		os.Exit(2)
+	}
+	if os.Args[1] == "version" {
+		fmt.Println(version)
+		return
 	}
 	cfg, err := config.Load()
 	if err != nil {
@@ -54,8 +58,6 @@ func main() {
 		if err == nil && missing {
 			os.Exit(1)
 		}
-	case "version":
-		fmt.Println(version)
 	default:
 		usage()
 		os.Exit(2)

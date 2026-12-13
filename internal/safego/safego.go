@@ -20,8 +20,8 @@ import (
 	"log/slog"
 	"runtime/debug"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/testfault"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/testfault"
 )
 
 // PanicError is a recovered panic, returned by Run and passed to onPanic.

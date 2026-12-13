@@ -19,11 +19,11 @@ import (
 
 	"github.com/parquet-go/parquet-go"
 
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/payload"
-	"github.com/zoop/sutra/internal/store"
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/payload"
+	"github.com/debrajrout/sutra/internal/store"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // call does a raw API call with a key and returns the status and body.

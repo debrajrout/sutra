@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // APIError is an error response from the Sutra server.

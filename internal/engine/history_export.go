@@ -10,8 +10,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // ExportHistory returns what a worker needs to replay one run, as a versioned

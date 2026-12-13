@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 // Scale + observability scenarios (docs/testing/results/2026-12-10-scale-observability.md).

@@ -6,9 +6,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/limits"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/limits"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // SignalWithStart delivers a signal to the open run of a workflow ID. If no run is

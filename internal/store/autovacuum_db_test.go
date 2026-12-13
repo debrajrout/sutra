@@ -11,7 +11,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/migrations"
+	"github.com/debrajrout/sutra/migrations"
 )
 
 // Migration 0019 (per-table autovacuum settings) must not block writes: it takes

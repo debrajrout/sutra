@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zoop/sutra/internal/testfault"
+	"github.com/debrajrout/sutra/internal/testfault"
 )
 
 // Spec describes one worker.

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/supervisor"
 )
 
 // Delayed wake-ups. A task requeued with a backoff (an activity retry, a failed

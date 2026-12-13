@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // Burst scenarios: many items of one kind becoming due at the same moment.

@@ -22,9 +22,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/supervisor"
 )
 
 type Matcher struct {

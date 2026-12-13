@@ -11,10 +11,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/zoop/sutra/internal/metrics"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/internal/supervisor"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/metrics"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // ArchivedDoc is what one archived run looks like in GCS (gzip JSON). Payloads are

@@ -22,7 +22,7 @@ export function Footer() {
           <a href="#how" className="hover:text-white">
             How it works
           </a>
-          <span className="text-white/30">Self-hosted at Zoop</span>
+          <span className="text-white/30">Self-hosted</span>
         </div>
       </div>
     </footer>

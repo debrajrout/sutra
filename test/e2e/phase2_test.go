@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 var bg = context.Background()
@@ -43,7 +43,7 @@ func TestP1_ParallelBranchesReplay(t *testing.T) {
 	}
 }
 
-// P2: Select + cancel scope (the batch-service pause/resume pattern). Pause cancels the
+// P2: Select + cancel scope (the order-service pause/resume pattern). Pause cancels the
 // running activity (it learns via heartbeat and stops); resume starts a new activity.
 func TestP2_PauseResumeCancelsActivity(t *testing.T) {
 	q := uniq(t)

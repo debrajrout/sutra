@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/supervisor"
 )
 
 func get(t *testing.T, h http.Handler, path string) (int, healthBody) {

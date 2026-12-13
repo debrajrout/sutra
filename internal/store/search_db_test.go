@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // TestSearchSpeedOnBigTable checks that common searches stay fast on a big runs table.

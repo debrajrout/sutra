@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // NamespaceLimits returns this client's namespace limits and current use

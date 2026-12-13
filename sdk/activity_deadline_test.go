@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestExpiredActivityDeliverySkipsUserCode(t *testing.T) {

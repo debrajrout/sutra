@@ -8,8 +8,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/supervisor"
 )
 
 const batchSize = 500

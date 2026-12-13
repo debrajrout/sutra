@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 type replayLoadSignal struct {

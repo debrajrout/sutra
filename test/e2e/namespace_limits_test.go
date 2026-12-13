@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
-	"github.com/zoop/sutra/sdk/api"
+	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // limitsCacheTTL matches SUTRA_LIMITS_CACHE_TTL in docker-compose.e2e.yml: how long a

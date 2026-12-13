@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // Store is the database side (store.DB in production).

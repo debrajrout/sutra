@@ -8,8 +8,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/zoop/sutra/internal/supervisor"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/supervisor"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // usageDelta is what one transaction adds: (namespace, metric) -> amount.

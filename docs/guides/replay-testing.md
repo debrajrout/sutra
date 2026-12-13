@@ -17,7 +17,7 @@ Background: [Versioning and BLOCKED runs](../concepts/versioning-and-blocked.md)
 
 ```bash
 export SUTRA_API_KEY=...   # never commit this
-go run github.com/zoop/sutra/sdk/cmd/sutra-history \
+go run github.com/debrajrout/sutra/sdk/cmd/sutra-history \
     -url https://sutra.internal -ns orders -out testdata/histories \
     -per-type 20 -since 168h
 ```
@@ -72,7 +72,7 @@ package orders_test
 import (
 	"testing"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 	"example.com/orders"
 )
 

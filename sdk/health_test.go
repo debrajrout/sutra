@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func testWorker(t *testing.T, handler http.HandlerFunc, opts WorkerOptions) *Worker {

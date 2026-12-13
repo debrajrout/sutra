@@ -4,9 +4,9 @@ import (
 	"math"
 	"net/http"
 
-	"github.com/zoop/sutra/internal/auth"
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/auth"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // Namespace limits (docs/concepts/namespace-limits.md). Anyone who can read the

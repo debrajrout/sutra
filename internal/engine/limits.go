@@ -3,7 +3,7 @@ package engine
 import (
 	"context"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // SetNamespaceLimits saves a namespace's limits. This replica applies them at once;

@@ -13,7 +13,7 @@ import (
 	"google.golang.org/api/googleapi"
 	"google.golang.org/api/iterator"
 
-	"github.com/zoop/sutra/internal/store"
+	"github.com/debrajrout/sutra/internal/store"
 )
 
 // Object listing and deletion for the payload cleanup job (internal/payloadgc).

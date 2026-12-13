@@ -57,7 +57,7 @@ How it works:
 Set the limits for an activity queue:
 
 ```go
-import "github.com/zoop/sutra/sdk/api"
+import "github.com/debrajrout/sutra/sdk/api"
 
 maxRunning := 10
 maxRate := 5.0

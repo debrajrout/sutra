@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	sutra "github.com/zoop/sutra/sdk"
+	sutra "github.com/debrajrout/sutra/sdk"
 )
 
 // A single run receives one signal per workflow task. Wait for each task's

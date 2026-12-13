@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zoop/sutra/internal/engine"
-	"github.com/zoop/sutra/internal/store"
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/internal/engine"
+	"github.com/debrajrout/sutra/internal/store"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 // GET /workflows/{wid}/events?run_id=&cursor=&limit=&order=asc|desc&type=A,B

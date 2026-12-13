@@ -1,4 +1,4 @@
-module github.com/zoop/sutra/sdk
+module github.com/debrajrout/sutra/sdk
 
 go 1.26.0
 

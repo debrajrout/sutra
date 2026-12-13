@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zoop/sutra/sdk/api"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func limitServer(t *testing.T, rejections int, retryMS int64, header string) (*httptest.Server, *atomic.Int32) {
