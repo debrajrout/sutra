@@ -56,7 +56,3 @@ class DashboardTests(unittest.TestCase):
         for _ in range(2):
             self.assertEqual(self.r.read()['invalid'],1)
 
-
-
-
-
