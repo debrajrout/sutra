@@ -3,6 +3,7 @@ package config
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestDatabaseConnectionLimits(t *testing.T) {
@@ -30,6 +31,36 @@ func TestDatabaseConnectionLimits(t *testing.T) {
 			}
 			if err != nil || cfg.DBMaxConns != tc.wantPrimary || cfg.DBNamespaceLockMaxConns != tc.wantLocks {
 				t.Fatalf("primary=%d locks=%d err=%v", cfg.DBMaxConns, cfg.DBNamespaceLockMaxConns, err)
+			}
+		})
+	}
+}
+
+func TestStickyTimeout(t *testing.T) {
+	t.Setenv("SUTRA_DATABASE_URL", "dbname=sutra")
+	for _, tc := range []struct {
+		name, value string
+		want        time.Duration
+		wantErr     string
+	}{
+		{name: "default", want: 5 * time.Second},
+		{name: "minimum", value: "100ms", want: 100 * time.Millisecond},
+		{name: "maximum", value: "1m", want: time.Minute},
+		{name: "below minimum", value: "99ms", wantErr: "between 100ms and 1m"},
+		{name: "above maximum", value: "60001ms", wantErr: "between 100ms and 1m"},
+		{name: "invalid duration", value: "later", wantErr: "invalid duration"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("SUTRA_STICKY_TIMEOUT", tc.value)
+			cfg, err := Load()
+			if tc.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), "SUTRA_STICKY_TIMEOUT") || !strings.Contains(err.Error(), tc.wantErr) {
+					t.Fatalf("want SUTRA_STICKY_TIMEOUT error containing %q, got %v", tc.wantErr, err)
+				}
+				return
+			}
+			if err != nil || cfg.StickyTimeout != tc.want {
+				t.Fatalf("StickyTimeout=%v err=%v, want %v and no error", cfg.StickyTimeout, err, tc.want)
 			}
 		})
 	}
