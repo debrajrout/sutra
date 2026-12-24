@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"strings"
@@ -11,6 +13,7 @@ import (
 	"time"
 
 	sutra "github.com/debrajrout/sutra/sdk"
+	"github.com/debrajrout/sutra/sdk/api"
 )
 
 func TestInvalidOrder(t *testing.T) {
@@ -20,6 +23,33 @@ func TestInvalidOrder(t *testing.T) {
 		if w.Code != want {
 			t.Fatalf("%s: got %d, want %d", path, w.Code, want)
 		}
+	}
+}
+
+func TestRespondError(t *testing.T) {
+	const internalMessage = "synthetic internal failure detail"
+	tests := []struct {
+		name string
+		err  error
+		want int
+	}{
+		{"not found", &sutra.APIError{Status: http.StatusNotFound, Code: "NOT_FOUND", Message: internalMessage}, http.StatusNotFound},
+		{"already started", &sutra.APIError{Status: http.StatusConflict, Code: "ALREADY_STARTED", Message: internalMessage}, http.StatusConflict},
+		{"namespace limit", &sutra.NamespaceLimitError{APIError: &sutra.APIError{Status: http.StatusTooManyRequests, Code: api.CodeNamespaceOpenRunsLimit, Message: internalMessage}}, http.StatusTooManyRequests},
+		{"wrapped deadline", fmt.Errorf("order lookup: %w", context.DeadlineExceeded), http.StatusGatewayTimeout},
+		{"unexpected error", errors.New(internalMessage), http.StatusBadGateway},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			w := httptest.NewRecorder()
+			respondError(w, tt.err)
+			if w.Code != tt.want {
+				t.Errorf("status = %d, want %d", w.Code, tt.want)
+			}
+			if got, want := w.Body.String(), http.StatusText(tt.want)+"\n"; got != want {
+				t.Errorf("body = %q, want %q", got, want)
+			}
+		})
 	}
 }
 
