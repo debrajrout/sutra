@@ -7,6 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 links = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
+fence_line = re.compile(r"(`{3,}|~{3,})(.*)")
 files = subprocess.check_output(
     ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.md"],
     cwd=ROOT,
@@ -17,12 +18,17 @@ for name in sorted(set(files) - {""}):
     page = ROOT / name
     if not page.is_file():
         continue
-    fence = False
+    fence = None
     for line_no, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
-        if line.lstrip().startswith(("\x60\x60\x60", "~~~")):
-            fence = not fence
+        match = fence_line.match(line.lstrip())
+        if match:
+            marker, rest = match.groups()
+            if fence is None:
+                fence = marker
+            elif marker.startswith(fence) and not rest.strip():
+                fence = None
             continue
-        if fence:
+        if fence is not None:
             continue
         for link in links.findall(line):
             url = urlsplit(link)
