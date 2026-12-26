@@ -500,6 +500,10 @@ func (h *Handler) putGroup(w http.ResponseWriter, r *http.Request) {
 	if !h.decode(w, r, &req) {
 		return
 	}
+	if msg := validateMaxRunning(req.MaxRunning); msg != "" {
+		h.writeErr(w, badRequest(msg))
+		return
+	}
 	h.reply(w, struct{}{}, h.Engine.SetConcurrencyLimit(r.Context(), r.PathValue("ns"), r.PathValue("key"), req.MaxRunning))
 }
 
@@ -522,8 +526,8 @@ func (h *Handler) putQueue(w http.ResponseWriter, r *http.Request) {
 		h.writeErr(w, err)
 		return
 	}
-	if (req.MaxRunning != nil && *req.MaxRunning < 0) || (req.MaxRate != nil && *req.MaxRate <= 0) {
-		h.writeErr(w, &engine.Error{Code: engine.CodeBadRequest, Msg: "max_running must be >= 0 and max_rate > 0"})
+	if msg := validateQueueLimits(req); msg != "" {
+		h.writeErr(w, badRequest(msg))
 		return
 	}
 	h.reply(w, struct{}{}, h.Engine.DB.PutQueue(r.Context(), r.PathValue("ns"), req))

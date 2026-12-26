@@ -252,10 +252,11 @@ func (h *Handler) patchQueue(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if (cur.MaxRunning != nil && *cur.MaxRunning < 0) || (cur.MaxRate != nil && *cur.MaxRate <= 0) {
-		h.writeErr(w, badRequest("max_running must be >= 0 and max_rate > 0"))
+	if msg := validateQueueLimits(*cur); msg != "" {
+		h.writeErr(w, badRequest(msg))
 		return
 	}
+	cur.Burst = max(cur.Burst, 1) // PutQueue stores at least 1; reply with the stored value
 	cur.Name = name
 	h.reply(w, cur, h.Engine.DB.PutQueue(r.Context(), ns, *cur))
 }

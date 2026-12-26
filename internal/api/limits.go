@@ -64,6 +64,30 @@ func validateLimits(l api.NamespaceLimits) string {
 	return ""
 }
 
+// validateQueueLimits checks the limits of a queue. max_running and burst are stored
+// as 32-bit integers. A burst below 1 is not an error: it is stored as 1.
+func validateQueueLimits(q api.QueueSettings) string {
+	if q.MaxRunning != nil {
+		if msg := validateMaxRunning(*q.MaxRunning); msg != "" {
+			return msg
+		}
+	}
+	if q.MaxRate != nil && *q.MaxRate <= 0 {
+		return "max_rate must be more than 0 (null = no limit)"
+	}
+	if q.Burst > math.MaxInt32 {
+		return "burst must be at most 2,147,483,647"
+	}
+	return ""
+}
+
+func validateMaxRunning(n int) string {
+	if n < 0 || n > math.MaxInt32 {
+		return "max_running must be between 0 and 2,147,483,647"
+	}
+	return ""
+}
+
 func (h *Handler) recountOpenRuns(w http.ResponseWriter, r *http.Request) {
 	if !auth.From(r.Context()).SuperAdmin() {
 		h.writeErr(w, &engine.Error{Code: "PERMISSION_DENIED", Msg: "Recounting open runs requires a global admin key."})
