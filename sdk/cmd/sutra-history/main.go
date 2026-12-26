@@ -12,7 +12,7 @@
 //
 //	go run github.com/debrajrout/sutra/sdk/cmd/sutra-history -diff old.json new.json [-ignore-inputs]
 //
-// Exit code 1 when they differ.
+// Exit codes: 0 if they match, 1 if they differ, 2 for usage or file errors.
 //
 // Guide: docs/guides/replay-testing.md.
 package main
@@ -21,6 +21,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/signal"
 	"strings"
@@ -87,16 +88,36 @@ func main() {
 	fail(err)
 }
 
-// diffFiles prints the differences between two history files; 0 = same, 1 = differ.
+// diffFiles prints the differences between two history files.
 func diffFiles(files []string, ignoreInputs bool) int {
+	// The main flag parser stops at the first filename. Parse options after
+	// both filenames separately so the documented trailing flag also works.
+	if len(files) > 2 {
+		trailing := flag.NewFlagSet("diff options", flag.ContinueOnError)
+		trailing.SetOutput(io.Discard)
+		trailing.BoolVar(&ignoreInputs, "ignore-inputs", ignoreInputs, "compare only step kinds and names")
+		if err := trailing.Parse(files[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "sutra-history:", err)
+			return 2
+		}
+		if trailing.NArg() == 0 {
+			files = files[:2]
+		}
+	}
 	if len(files) != 2 {
-		fmt.Fprintln(os.Stderr, "sutra-history: -diff needs two files: -diff A.json B.json")
+		fmt.Fprintln(os.Stderr, "sutra-history: -diff needs two files: -diff A.json B.json [-ignore-inputs]")
 		return 2
 	}
 	a, err := sutra.LoadHistory(files[0])
-	fail(err)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sutra-history:", err)
+		return 2
+	}
 	b, err := sutra.LoadHistory(files[1])
-	fail(err)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sutra-history:", err)
+		return 2
+	}
 	if !ignoreInputs && (!a.Inputs || !b.Inputs) {
 		fmt.Println("note: a file has no step inputs (exported before inputs, or with -no-inputs): inputs are not compared")
 	}

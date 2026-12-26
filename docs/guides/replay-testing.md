@@ -135,7 +135,7 @@ How the comparison works:
 - Exports include the step inputs (GCS payloads are read in the export). Older files have no inputs. They still replay, and the input check skips those steps.
 - To leave the input check out of a download, use `sutra-history -no-inputs`, or `?inputs=false` on the export endpoint.
 - To turn the check off in a test, use `sutra.NewReplayerWithOptions(sutra.ReplayerOptions{IgnoreInputs: true})`.
-- To compare two saved histories, run `sutra-history -diff A.json B.json`. Add `-ignore-inputs` to skip inputs. It prints the step-by-step differences and exits with `1` when they differ.
+- To compare two saved histories, run `sutra-history -diff A.json B.json`. Add `-ignore-inputs` before or after both filenames to skip inputs. The command prints the step-by-step differences and exits with `0` when the histories match, `1` when they differ, or `2` when the arguments are invalid or either file cannot be read or parsed.
 
 Input comparison runs only in offline replay tests.
 
