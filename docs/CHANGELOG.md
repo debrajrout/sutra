@@ -7,6 +7,7 @@
 - **Security:** one schedule that could not start its workflow stopped due schedules and backfills in every namespace. Any client key could create one, for example with a negative timeout. Each schedule now fails on its own and is paused with a reason in its note. A backfill is canceled the same way. New schedules with a negative timeout, or a priority outside the 32-bit range, get `400`.
 - **Security:** `sutra-history -h` and its flag errors no longer print the value of `SUTRA_API_KEY`. If that output went to a shared log, rotate the key.
 - A server that shuts down during a usage flush no longer writes the same counts twice. A lost connection at that moment [can still do so](concepts/usage.md#limits).
+- A queue or concurrency group limit that does not fit in the database now gets `400`, not `503`, so the SDK no longer retries it. A `PATCH` that sends a `burst` below 1 now replies with the stored value, 1.
 - Storage over time now counts the full gap when `SUTRA_STORAGE_INTERVAL` is longer than 2 hours.
 
 Migration 0033 is additive. The first measurement after the upgrade reads all finished runs once.
