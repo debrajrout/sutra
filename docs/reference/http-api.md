@@ -535,7 +535,7 @@ These set limits. They are used by operators and by the SDK's `SetConcurrencyLim
 
 Request (`ConcurrencyGroup`): `{"key": "batch:acme", "max_running": 40}`
 
-Sets how many runs of the group may be `RUNNING` at once. Raising it starts queued runs at once. Response `200`: `{}`. Error `400` if `max_running` is negative.
+Sets how many runs of the group may be `RUNNING` at once. Raising it starts queued runs at once. Response `200`: `{}`. Error `400` if `max_running` is not between 0 and 2,147,483,647.
 
 ### 16. List concurrency groups
 
@@ -549,7 +549,7 @@ Response, `200`: `{"groups": [{"key": "batch:acme", "max_running": 40, "running"
 
 Request (`QueueSettings`): `{"max_running": 10, "max_rate": 5, "burst": 5, "paused": false}`
 
-Replaces **all** the limits of the queue. Leave out a field to clear it. `max_running` and `max_rate` must be positive when set. `burst` below 1 becomes 1. Response `200`: `{}`.
+Replaces **all** the limits of the queue. Leave out a field to clear it. When set, `max_running` must be between 0 and 2,147,483,647, and `max_rate` must be more than 0. `burst` can be at most 2,147,483,647, and a value below 1 becomes 1. Anything else gets `400`. Response `200`: `{}`.
 
 Limits apply to activity tasks on the queue.
 
@@ -698,7 +698,7 @@ Errors: `400 BAD_REQUEST` for a bad cron or interval, an unknown timezone, both 
 | `"burst": 5` | Set the burst |
 | `"paused": true` | Pause activity starts on the queue |
 
-Fields you leave out keep their values. Any other field name gets `400`. A `max_running` below 0, or a `max_rate` of 0 or less, gets `400`.
+Fields you leave out keep their values. Any other field name gets `400`. The same ranges apply as for `PUT`, and the reply shows the stored values.
 
 ```bash
 curl -s -X PATCH http://localhost:7233/api/v1/namespaces/billing/queues/sync \
