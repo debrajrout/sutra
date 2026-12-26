@@ -8,6 +8,7 @@
 - **Security:** `sutra-history -h` and its flag errors no longer print the value of `SUTRA_API_KEY`. If that output went to a shared log, rotate the key.
 - A server that shuts down during a usage flush no longer writes the same counts twice. A lost connection at that moment [can still do so](concepts/usage.md#limits).
 - Storage over time now counts the full gap when `SUTRA_STORAGE_INTERVAL` is longer than 2 hours.
+- The console dialog that shows a new API key no longer closes on Escape. The key is shown only once, so use the close icon or button.
 
 Migration 0033 is additive. The first measurement after the upgrade reads all finished runs once.
 
