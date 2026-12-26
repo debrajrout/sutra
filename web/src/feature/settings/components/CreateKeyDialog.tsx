@@ -56,7 +56,11 @@ export function CreateKeyDialog({ open, onOpenChange, source }: { source: APIKey
 
   return (
     <Dialog open={open} onOpenChange={(o) => !create.isPending && onOpenChange(o)}>
-      <DialogContent className="max-w-lg" onInteractOutside={(e) => secret && e.preventDefault()}>
+      <DialogContent
+        className="max-w-lg"
+        onInteractOutside={(e) => secret && e.preventDefault()}
+        onEscapeKeyDown={(e) => secret && e.preventDefault()}
+      >
         {secret ? (
           <>
             <DialogHeader>
