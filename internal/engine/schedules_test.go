@@ -37,6 +37,39 @@ func TestIntervalNext(t *testing.T) {
 	}
 }
 
+func TestCountFires(t *testing.T) {
+	first := time.Date(2026, 1, 1, 1, 0, 0, 0, time.UTC)
+	end := first.Add(3 * time.Hour)
+	// The local clock reads 01:30 twice when New York leaves daylight saving time.
+	fallBack := time.Date(2026, 11, 1, 5, 30, 0, 0, time.UTC)
+	for _, tc := range []struct {
+		name           string
+		spec           api.ScheduleSpec
+		first, through time.Time
+		want           int64
+	}{
+		{"no missed fires", api.ScheduleSpec{Interval: api.Duration(time.Hour)}, first, first.Add(-time.Minute), 0},
+		{"hourly through 23:00", api.ScheduleSpec{Interval: api.Duration(time.Hour)}, first, first.Add(22 * time.Hour), 23},
+		{"between fires", api.ScheduleSpec{Interval: api.Duration(90 * time.Second)}, first, first.Add(4 * time.Minute), 3},
+		{"inclusive end", api.ScheduleSpec{Interval: api.Duration(time.Hour), EndAt: &end}, first, first.Add(24 * time.Hour), 4},
+		{"repeated hour", api.ScheduleSpec{Cron: "30 1 * * *", Timezone: "America/New_York"}, fallBack, fallBack.Add(time.Hour), 2},
+		{"fixed delay", api.ScheduleSpec{Cron: "@every 1s"}, first, first.Add(7 * 24 * time.Hour), 604801},
+		{"one second short of a week", api.ScheduleSpec{Cron: "* * * * *"}, first, first.Add(7*24*time.Hour - time.Second), 10_080},
+		{"one week across a repeated hour", api.ScheduleSpec{Cron: "* * * * *", Timezone: "America/New_York"}, fallBack, fallBack.Add(7 * 24 * time.Hour), 10_081},
+		{"cron limit", api.ScheduleSpec{Cron: "* * * * *"}, first, first.Add(8 * 24 * time.Hour), maxSkippedCronFires},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c, err := compileSpec(tc.spec, tc.first)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := c.countFires(tc.first, tc.through); got != tc.want {
+				t.Fatalf("got %d fires, want %d", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestCronDST(t *testing.T) {
 	cases := []struct {
 		name string
