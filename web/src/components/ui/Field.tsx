@@ -1,6 +1,18 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type AriaAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { fieldAriaProps, fieldLinks, type FieldLinks } from "@/lib/formFieldAria";
 import { Label } from "./label";
+
+const FormFieldContext = createContext<FieldLinks | null>(null);
+
+/**
+ * Aria attributes for a control rendered inside a FormField, so its hint and
+ * error are announced with it. Controls pass their own aria-describedby and
+ * aria-invalid; the result keeps the caller's ids.
+ */
+export function useFormFieldAria(own: { describedBy?: string | null; invalid?: AriaAttributes["aria-invalid"] } = {}) {
+  return fieldAriaProps(useContext(FormFieldContext), own);
+}
 
 /**
  * Shared form-field class strings. These mirror the shadcn `Input`/`Label`
@@ -30,8 +42,7 @@ export function FormField({
   className?: string;
   children: ReactNode;
 }) {
-  const hintId = hint ? `${id}-hint` : undefined;
-  const errorId = error ? `${id}-error` : undefined;
+  const links = fieldLinks(id, hint, error);
 
   return (
     <div className={cn("space-y-1.5", className)}>
@@ -39,10 +50,10 @@ export function FormField({
         {label}
         {required ? <span className="ml-1 text-destructive" aria-hidden="true">*</span> : null}
       </Label>
-      {children}
-      {hint ? <p id={hintId} className="text-meta">{hint}</p> : null}
+      <FormFieldContext.Provider value={links}>{children}</FormFieldContext.Provider>
+      {hint ? <p id={links.hintId} className="text-meta">{hint}</p> : null}
       {error ? (
-        <p id={errorId} role="alert" className={fieldErrorClass}>
+        <p id={links.errorId} role="alert" className={fieldErrorClass}>
           {error}
         </p>
       ) : null}
