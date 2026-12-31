@@ -2,6 +2,7 @@
 
 ## v0.1.0-beta.7 (unreleased)
 
+- Truncated copyable console values show the full text on keyboard focus as well as hover. Escape dismisses the preview, and the copy button has an accessible name including the full value.
 - The Helm chart now runs the server with a read-only root filesystem. The server keeps nothing on local disk.
 
 ## v0.1.0-beta.6 (2026-12-30)
