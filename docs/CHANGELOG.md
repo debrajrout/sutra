@@ -2,6 +2,7 @@
 
 ## v0.1.0-beta.7 (unreleased)
 
+- Truncated copyable console values show the full text on keyboard focus as well as hover. Escape dismisses the preview, and the copy button has an accessible name including the full value.
 - Added a searchable [error reference](reference/errors.md) with built-in workflow, step and API errors, retry behavior and troubleshooting actions.
 - Contributors can regenerate the recovery illustration with local regular and bold fonts on Linux or macOS and preview it in a separate output directory.
 - Helm validates the replica count, image repository and pull policy, and existing Secret name before sending manifests to Kubernetes.
