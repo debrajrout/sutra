@@ -6,6 +6,10 @@ replicas: 1
 # Names of existing registry Secrets, for example [{name: registry-login}].
 imagePullSecrets: []
 existingSecret: sutra-server
+# Ordinary server settings, for example {SUTRA_STICKY: "on"}. Never put secrets here.
+config: {}
+# Keep this above SUTRA_SHUTDOWN_GRACE.
+terminationGracePeriodSeconds: 60
 # The Kubernetes service account of the pods. An empty name is the namespace's
 # default account, or the release's own name when create is true.
 serviceAccount:
