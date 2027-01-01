@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
-const resolveDir = new URL("..", import.meta.url).pathname;
+const resolveDir = fileURLToPath(new URL("..", import.meta.url));
 const output = await build({
   stdin: {
     contents: `import React from "react";
