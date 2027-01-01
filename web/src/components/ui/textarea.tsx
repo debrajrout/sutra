@@ -1,9 +1,11 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { useFormFieldAria } from "@/components/ui/Field";
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"textarea">>(
   ({ className, ...props }, ref) => {
+    const aria = useFormFieldAria({ describedBy: props["aria-describedby"], invalid: props["aria-invalid"] });
     return (
       <textarea
         className={cn(
@@ -12,6 +14,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"tex
         )}
         ref={ref}
         {...props}
+        {...aria}
       />
     );
   },

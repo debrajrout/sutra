@@ -34,10 +34,11 @@ export function JsonField({
         disabled={disabled}
         spellCheck={false}
         aria-invalid={!!problem}
+        aria-describedby={problem ? `${id}-problem` : undefined}
         className={cn("font-mono text-xs leading-5", problem && "border-destructive focus-visible:ring-destructive")}
       />
       {problem ? (
-        <p className="text-xs font-medium text-destructive" role="alert">
+        <p id={`${id}-problem`} className="text-xs font-medium text-destructive" role="alert">
           {problem}
         </p>
       ) : value.trim() ? (
