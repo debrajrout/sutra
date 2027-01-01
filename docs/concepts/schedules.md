@@ -161,6 +161,12 @@ Say every server is down for 3 hours. A schedule runs every hour and its `catchu
 - Fires inside the last hour (the window) are caught up.
 - Older fires are skipped and counted in `skipped_total`.
 
+If the next fire is older than the window, Sutra jumps to the first fire **after** the start of the window. A fire exactly at the start of the window counts as skipped in that jump.
+
+For example, if the first missed hourly fire was at 01:00 and Sutra restarts at midnight with a one-hour window, it skips 01:00 through 23:00 (23 fires) and handles the midnight fire.
+
+For intervals and `@every`, Sutra calculates the count directly. For other cron schedules, it counts up to 10,081 fires per jump to limit how long it holds the schedule lock. This covers a full week (168 hours) of minute-by-minute fires, including both endpoints. If more fires were skipped, `skipped_total` is a lower bound. Sutra still jumps over the whole gap.
+
 With `SKIP`, the caught-up fires still follow the overlap rule. If the first caught-up run is still open, the next ones are skipped. Use `ALLOW_ALL` if every missed fire must run.
 
 The default window is 1 hour. Set it when you create the schedule.

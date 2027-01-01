@@ -94,6 +94,40 @@ func (c *compiledSpec) next(t time.Time) (time.Time, bool) {
 	return n, true
 }
 
+// Bound calendar lookups under the schedule lock. A minute-by-minute cron
+// can fire 7*24*60 + 1 times in 168 hours when both endpoints are included.
+const maxSkippedCronFires = 7*24*60 + 1
+
+// countFires counts nominal fires from the recorded first fire through the
+// cutoff, inclusive. setNext advances strictly past the cutoff.
+func (c *compiledSpec) countFires(first, cutoff time.Time) int64 {
+	if c.end != nil && c.end.Before(cutoff) {
+		cutoff = *c.end
+	}
+	if first.After(cutoff) {
+		return 0
+	}
+
+	interval := c.interval
+	if every, ok := c.cron.(cron.ConstantDelaySchedule); ok {
+		interval = every.Delay // @every also has a fixed gap between nominal fires.
+	}
+	if interval > 0 {
+		return 1 + int64(cutoff.Sub(first)/interval)
+	}
+
+	count := int64(1)
+	for count < maxSkippedCronFires {
+		next, ok := c.next(first)
+		if !ok || next.After(cutoff) {
+			break
+		}
+		first = next
+		count++
+	}
+	return count
+}
+
 // jitterFor gives each fire a stable random delay (the same on every replica).
 func (c *compiledSpec) jitterFor(id string, nominal time.Time) time.Duration {
 	if c.jitter <= 0 {
@@ -410,9 +444,9 @@ func (e *Engine) fireSchedule(ctx context.Context, tx *store.Tx, s *store.Schedu
 	for guard := 0; s.NextFireAt != nil && !s.NextFireAt.After(now) && guard < 100; guard++ {
 		nominal := *s.NextNominalAt
 		if now.Sub(nominal) > catchup {
-			// Missed while Sutra was down for longer than the catch-up window: skip ahead.
-			s.SkippedTotal++
-			c.setNext(s, now.Add(-catchup))
+			cutoff := now.Add(-catchup)
+			s.SkippedTotal += c.countFires(nominal, cutoff)
+			c.setNext(s, cutoff)
 			continue
 		}
 		n, err := e.applyOverlap(ctx, tx, s, open, nominal, now)
