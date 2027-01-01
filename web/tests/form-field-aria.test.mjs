@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fieldAriaProps, fieldLinks, mergeDescribedBy } from '../src/lib/formFieldAria.mjs';
+import { fieldAriaProps, fieldLinks, mergeDescribedBy } from '../src/lib/formFieldAria.ts';
 
 test('a control inside a field refers to its shown hint and keeps its own described-by ids', () => {
   const links = fieldLinks('wf-run-timeout', '30m', undefined);
